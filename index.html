@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090914">
+  <title>Neon Soundboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="device">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">∿</div>
+        <div><div class="brand-name">SOUNDBOARD</div><div class="brand-sub">WEB EDITION <span>•</span> 12-PAD SAMPLER</div></div>
+      </div>
+      <div class="master">
+        <label for="masterVolume">MASTER <span id="masterValue">85%</span></label>
+        <input id="masterVolume" type="range" min="0" max="100" value="85">
+      </div>
+      <div class="top-actions">
+        <button class="utility" id="settingsButton" title="Settings" aria-label="Settings">⚙</button>
+        <button class="utility" id="previewButton" title="Preview selected sound" aria-label="Preview selected sound">▶</button>
+        <button class="utility power" id="powerButton" title="Mute soundboard" aria-label="Mute soundboard">⏻</button>
+      </div>
+    </header>
+
+    <section class="screen-row">
+      <div class="nav-arrows">
+        <span>NAVIGATE</span>
+        <button id="navUp" aria-label="Previous menu item">▲</button>
+        <button id="navDown" aria-label="Next menu item">▼</button>
+      </div>
+      <section class="lcd" aria-live="polite">
+        <div class="lcd-head"><span class="lcd-dot"></span><span id="screenTitle">MENU / ASSIGN SOUND</span><span class="lcd-status" id="screenStatus">READY</span></div>
+        <div class="lcd-body">
+          <div class="lcd-info">
+            <div id="screenPad">PAD: 01</div>
+            <div id="screenSound">SOUND: — EMPTY —</div>
+            <div id="screenMode">MODE: TAP / HOLD</div>
+          </div>
+          <div class="lcd-menu" id="lcdMenu">
+            <button class="menu-choice active" data-menu="assign">› ASSIGN SOUND</button>
+            <button class="menu-choice" data-menu="library">› SOUND LIBRARY</button>
+            <button class="menu-choice" data-menu="settings">› SETTINGS</button>
+          </div>
+        </div>
+        <div class="lcd-foot"><span id="screenHint">Select a pad, then choose a sound</span><span class="signal">▂ ▄ ▆ ▇</span></div>
+      </section>
+      <div class="screen-controls">
+        <button class="browse-button" id="browseButton"><span>▱</span> BROWSE</button>
+        <button class="browse-button save-button" id="saveButton"><span>▣</span> SAVE</button>
+        <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple hidden>
+      </div>
+    </section>
+
+    <section class="work-area">
+      <aside class="side-panel assignment-panel">
+        <div class="panel-heading"><span>◉</span> PAD ASSIGNMENT</div>
+        <div class="selected-pad" id="selectedPadLabel">PAD 01</div>
+        <div class="assigned-name" id="assignedName">No sound assigned</div>
+        <div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="playback-meta"><span id="clipLength">00:00</span><button id="sidePreview" class="small-play">▶</button></div>
+        <div class="panel-divider"></div>
+        <div class="setting-line"><span>Playback</span><strong id="playbackModeText">TAP / HOLD</strong></div>
+        <p class="help-copy">Tap a pad for a short hit. Press and hold to play the sound; release to stop.</p>
+        <div class="panel-divider"></div>
+        <div class="setting-line"><label for="snippetLength">Tap snippet</label><strong><span id="snippetValue">0.45</span>s</strong></div>
+        <input id="snippetLength" type="range" min="0.15" max="1.5" step="0.05" value="0.45">
+        <button class="outline-button" id="clearButton">CLEAR SELECTED PAD</button>
+      </aside>
+
+      <section class="pads-panel" aria-label="Sound pads">
+        <div class="pads-header"><span>PERFORMANCE PADS</span><span class="pad-count" id="assignedCount">0 / 12 ASSIGNED</span></div>
+        <div class="pad-grid" id="padGrid"></div>
+        <div class="pads-footer"><span class="key-hint">TOUCH / CLICK TO TRIGGER</span><span class="key-hint">12 BANK A PADS</span></div>
+      </section>
+
+      <aside class="side-panel library-panel">
+        <div class="panel-heading"><span>▱</span> SOUND LIBRARY</div>
+        <input id="searchSounds" class="search" type="search" placeholder="⌕  Search sounds…" autocomplete="off">
+        <div class="library-count" id="libraryCount">0 AUDIO FILES</div>
+        <div class="sound-list" id="soundList"><div class="empty-library">No sounds yet.<br>Use BROWSE to add audio.</div></div>
+        <button class="add-button" id="addSoundsButton">＋ ADD SOUNDS</button>
+        <div class="format-note">MP3 · WAV · OGG · M4A*</div>
+        <div class="assign-actions">
+          <button class="outline-button" id="assignButton">ASSIGN TO PAD</button>
+        </div>
+      </aside>
+    </section>
+    <footer class="device-footer"><span>NEON AUDIO SYSTEMS <b>•</b> LOCAL MODE</span><span id="saveStatus">AUTO-SAVE ENABLED</span></footer>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-head"><div><span class="eyebrow">SYSTEM MENU</span><h2>Soundboard settings</h2></div><button class="close-dialog" aria-label="Close">×</button></div>
+      <label class="check-row"><span><b>Stop other pads when a new pad starts</b><small>Prevents sounds from overlapping.</small></span><input id="exclusiveMode" type="checkbox" checked></label>
+      <label class="check-row"><span><b>Show pad sound names</b><small>Display assigned filenames on the pads.</small></span><input id="showNames" type="checkbox" checked></label>
+      <p class="dialog-note">Your sounds and assignments are stored in this browser on this device. They are not uploaded to a server.</p>
+      <button class="primary-button">DONE</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
